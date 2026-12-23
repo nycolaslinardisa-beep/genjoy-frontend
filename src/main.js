@@ -163,22 +163,25 @@ function initApp() {
     'Quero poder te ver logo, quero poder sentir o seu cheiro de perto, poder te abraçar, te ouvir ❤️',
   ];
 
-  let phase = 'first'; // 'first' | 'twist' | 'extra' | 'private' | 'finale'
+  const privateReasons = [
+    'Corpão violão ❤️',
+    'Corpo que para mim não tem defeito ❤️',
+    'Uns peitos que pqp amor ❤️',
+    'E além de tudo isso, é uma gostosa que me excita ❤️',
+  ];
+
+  let phase = 'first'; // 'first' | 'twist' | 'extra' | 'private-warning' | 'private' | 'finale'
   let cardIndex = 0;
   let envelopeOpened = false;
   let isTransitioning = false;
-
-  const privateNote = {
-    badge: 'Veja sozinha 🤫',
-    phrase:
-      'Corpão violão, corpo que para mim não tem defeito, uns peitos que pqp amor, e além de tudo isso é uma gostosa que me excita ❤️',
-  };
 
   const reasonsSection = document.getElementById('reasons-section');
   const reasonsHeading = document.getElementById('reasons-heading');
   const reasonStage = document.getElementById('reason-stage');
   const twistSection = document.getElementById('twist-section');
   const moreBtn = document.getElementById('more-btn');
+  const privateWarningSection = document.getElementById('private-warning-section');
+  const privateContinueBtn = document.getElementById('private-continue-btn');
   const finaleSection = document.getElementById('finale');
   const finaleLine1 = document.getElementById('finale-line-1');
   const surprisePhoto = document.getElementById('surprise-photo');
@@ -190,10 +193,15 @@ function initApp() {
     musicLabel.textContent = playing ? 'Pausar' : 'Tocar';
   }
 
+  function getActiveList() {
+    if (phase === 'first') return firstReasons;
+    if (phase === 'extra') return extraReasons;
+    return privateReasons;
+  }
+
   function renderCurrentCard() {
-    const isPrivate = phase === 'private';
-    const list = phase === 'first' ? firstReasons : extraReasons;
-    const phrase = isPrivate ? privateNote.phrase : list[cardIndex];
+    const list = getActiveList();
+    const phrase = list[cardIndex];
 
     const cardBtn = document.createElement('button');
     cardBtn.type = 'button';
@@ -201,14 +209,7 @@ function initApp() {
 
     const badge = document.createElement('span');
     badge.className = 'reason-badge';
-    if (isPrivate) {
-      badge.textContent = privateNote.badge;
-    } else {
-      badge.textContent =
-        phase === 'first'
-          ? `Carta ${cardIndex + 1} de ${firstReasons.length}`
-          : `Carta ${cardIndex + 1} de ${extraReasons.length}`;
-    }
+    badge.textContent = `Carta ${cardIndex + 1} de ${list.length}`;
 
     const text = document.createElement('p');
     text.className = 'reason-phrase';
@@ -216,7 +217,10 @@ function initApp() {
 
     const tap = document.createElement('span');
     tap.className = 'reason-tap';
-    tap.textContent = isPrivate ? 'Toque para ver a surpresa final 💌' : 'Toque para abrir a próxima 💌';
+    tap.textContent =
+      phase === 'private' && cardIndex === list.length - 1
+        ? 'Toque para ver a surpresa final 💌'
+        : 'Toque para abrir a próxima 💌';
 
     cardBtn.appendChild(badge);
     cardBtn.appendChild(text);
@@ -255,23 +259,29 @@ function initApp() {
         cardIndex += 1;
         renderCurrentCard();
       } else {
-        phase = 'private';
-        renderCurrentCard();
+        phase = 'private-warning';
+        reasonsSection.classList.add('hidden');
+        privateWarningSection.classList.remove('hidden');
       }
       return;
     }
 
     if (phase === 'private') {
-      phase = 'finale';
-      reasonsSection.classList.add('hidden');
-      finaleSection.classList.remove('hidden');
-      window.setTimeout(() => {
-        finaleLine1.classList.add('visible');
-      }, 250);
+      if (cardIndex < privateReasons.length - 1) {
+        cardIndex += 1;
+        renderCurrentCard();
+      } else {
+        phase = 'finale';
+        reasonsSection.classList.add('hidden');
+        finaleSection.classList.remove('hidden');
+        window.setTimeout(() => {
+          finaleLine1.classList.add('visible');
+        }, 250);
 
-      window.setTimeout(() => {
-        surprisePhoto.classList.add('visible');
-      }, 1200);
+        window.setTimeout(() => {
+          surprisePhoto.classList.add('visible');
+        }, 1200);
+      }
     }
   }
 
@@ -309,6 +319,15 @@ function initApp() {
     cardIndex = 0;
     twistSection.classList.add('hidden');
     reasonsHeading.textContent = 'Mais motivos pelos quais gosto de você';
+    reasonsSection.classList.remove('hidden');
+    renderCurrentCard();
+  });
+
+  privateContinueBtn.addEventListener('click', () => {
+    phase = 'private';
+    cardIndex = 0;
+    privateWarningSection.classList.add('hidden');
+    reasonsHeading.textContent = 'Só para você 🤫';
     reasonsSection.classList.remove('hidden');
     renderCurrentCard();
   });
