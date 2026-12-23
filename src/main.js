@@ -163,10 +163,16 @@ function initApp() {
     'Quero poder te ver logo, quero poder sentir o seu cheiro de perto, poder te abraçar, te ouvir ❤️',
   ];
 
-  let phase = 'first'; // 'first' | 'twist' | 'extra' | 'finale'
+  let phase = 'first'; // 'first' | 'twist' | 'extra' | 'private' | 'finale'
   let cardIndex = 0;
   let envelopeOpened = false;
   let isTransitioning = false;
+
+  const privateNote = {
+    badge: 'Veja sozinha 🤫',
+    phrase:
+      'Corpão violão, corpo que para mim não tem defeito, uns peitos que pqp amor, e além de tudo isso é uma gostosa que me excita ❤️',
+  };
 
   const reasonsSection = document.getElementById('reasons-section');
   const reasonsHeading = document.getElementById('reasons-heading');
@@ -185,8 +191,9 @@ function initApp() {
   }
 
   function renderCurrentCard() {
+    const isPrivate = phase === 'private';
     const list = phase === 'first' ? firstReasons : extraReasons;
-    const phrase = list[cardIndex];
+    const phrase = isPrivate ? privateNote.phrase : list[cardIndex];
 
     const cardBtn = document.createElement('button');
     cardBtn.type = 'button';
@@ -194,10 +201,14 @@ function initApp() {
 
     const badge = document.createElement('span');
     badge.className = 'reason-badge';
-    badge.textContent =
-      phase === 'first'
-        ? `Carta ${cardIndex + 1} de ${firstReasons.length}`
-        : `Carta ${cardIndex + 1} de ${extraReasons.length}`;
+    if (isPrivate) {
+      badge.textContent = privateNote.badge;
+    } else {
+      badge.textContent =
+        phase === 'first'
+          ? `Carta ${cardIndex + 1} de ${firstReasons.length}`
+          : `Carta ${cardIndex + 1} de ${extraReasons.length}`;
+    }
 
     const text = document.createElement('p');
     text.className = 'reason-phrase';
@@ -205,7 +216,7 @@ function initApp() {
 
     const tap = document.createElement('span');
     tap.className = 'reason-tap';
-    tap.textContent = 'Toque para abrir a próxima 💌';
+    tap.textContent = isPrivate ? 'Toque para ver a surpresa final 💌' : 'Toque para abrir a próxima 💌';
 
     cardBtn.appendChild(badge);
     cardBtn.appendChild(text);
@@ -244,17 +255,23 @@ function initApp() {
         cardIndex += 1;
         renderCurrentCard();
       } else {
-        phase = 'finale';
-        reasonsSection.classList.add('hidden');
-        finaleSection.classList.remove('hidden');
-        window.setTimeout(() => {
-          finaleLine1.classList.add('visible');
-        }, 250);
-
-        window.setTimeout(() => {
-          surprisePhoto.classList.add('visible');
-        }, 1200);
+        phase = 'private';
+        renderCurrentCard();
       }
+      return;
+    }
+
+    if (phase === 'private') {
+      phase = 'finale';
+      reasonsSection.classList.add('hidden');
+      finaleSection.classList.remove('hidden');
+      window.setTimeout(() => {
+        finaleLine1.classList.add('visible');
+      }, 250);
+
+      window.setTimeout(() => {
+        surprisePhoto.classList.add('visible');
+      }, 1200);
     }
   }
 
