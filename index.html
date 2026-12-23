@@ -1,14 +1,100 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GENJOY CELULARES & ACESSÓRIOS</title>
-    <meta name="description" content="Otimizando você! | Especialistas em tecnologia" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3b0a1e" />
+    <title>Para Alice 💌</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f472b6' d='M32 56s-22-13.6-22-30A13 13 0 0 1 32 16.4 13 13 0 0 1 54 26c0 16.4-22 30-22 30z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+    <button
+      id="music-toggle"
+      class="music-btn hidden"
+      type="button"
+      aria-label="Pausar música"
+      aria-pressed="false"
+    >
+      <span id="music-icon" aria-hidden="true">🔊</span>
+      <span id="music-label">Pausar</span>
+    </button>
+
+    <main class="app">
+      <!-- Tela 1: Envelope -->
+      <section id="envelope-screen" class="screen screen--envelope" aria-label="Carta fechada para Alice">
+        <div class="envelope-stage">
+          <div class="floating-hearts" aria-hidden="true">
+            <span class="fh fh-1">💗</span>
+            <span class="fh fh-2">💖</span>
+            <span class="fh fh-3">💕</span>
+            <span class="fh fh-4">💓</span>
+          </div>
+
+          <button
+            id="envelope-btn"
+            class="envelope"
+            type="button"
+            aria-label="Abrir envelope Para Alice"
+          >
+            <span class="envelope-back"></span>
+            <span class="envelope-letter-preview">
+              <span class="preview-line"></span>
+              <span class="preview-line short"></span>
+            </span>
+            <span class="envelope-pocket"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-seal" aria-hidden="true">❤</span>
+            <span class="envelope-title">Para Alice 💌</span>
+          </button>
+
+          <p class="tap-hint">Toque no envelope para abrir</p>
+        </div>
+      </section>
+
+      <!-- Tela 2: Conteúdo da carta -->
+      <section id="letter-screen" class="screen screen--letter hidden" aria-live="polite">
+        <article class="card">
+          <header class="card-header">
+            <p class="eyebrow">Para você, Alice</p>
+            <h1 id="date-message" class="date-title"></h1>
+            <p id="date-sub" class="date-sub"></p>
+          </header>
+
+          <div class="divider" aria-hidden="true">
+            <span></span>
+            <i>♥</i>
+            <span></span>
+          </div>
+
+          <section class="reasons-section" aria-label="Motivos pelos quais gosto de você">
+            <h2 class="reasons-heading">3 motivos pelos quais gosto de você</h2>
+
+            <div id="reasons-list" class="reasons-list"></div>
+
+            <button id="reveal-btn" class="reveal-btn" type="button">
+              <span id="reveal-btn-text">Toque para revelar (1/3)</span>
+            </button>
+          </section>
+
+          <section id="finale" class="finale hidden" aria-label="Mensagem final">
+            <div class="finale-box">
+              <p id="finale-line-1" class="finale-date">Nossa data: 23/11/2026</p>
+              <p id="finale-line-2" class="finale-msg">
+                Mas o pedido oficial ainda vai vir, fica tranquila ❤️
+              </p>
+            </div>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
