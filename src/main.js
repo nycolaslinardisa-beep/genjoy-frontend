@@ -185,6 +185,8 @@ function initApp() {
   const finaleSection = document.getElementById('finale');
   const finaleLine1 = document.getElementById('finale-line-1');
   const surprisePhoto = document.getElementById('surprise-photo');
+  const surprisePhoto2 = document.getElementById('surprise-photo-2');
+  const surprisePhoto3 = document.getElementById('surprise-photo-3');
 
   function updateMusicButton(playing) {
     musicToggleBtn.setAttribute('aria-pressed', String(!playing));
@@ -281,6 +283,14 @@ function initApp() {
         window.setTimeout(() => {
           surprisePhoto.classList.add('visible');
         }, 1200);
+
+        window.setTimeout(() => {
+          surprisePhoto2.classList.add('visible');
+        }, 2100);
+
+        window.setTimeout(() => {
+          surprisePhoto3.classList.add('visible');
+        }, 3000);
       }
     }
   }
