@@ -518,3 +518,36 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+.surprise-photo {
+  margin: 18px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 1.1s ease, transform 1.1s ease;
+}
+
+.surprise-photo.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.surprise-photo img {
+  width: min(58vw, 210px);
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid rgba(251, 207, 232, 0.45);
+  box-shadow: 0 12px 28px rgba(15, 2, 8, 0.55);
+}
+
+.surprise-photo figcaption {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.96rem;
+  font-style: italic;
+  color: var(--pink-blush);
+  opacity: 0.95;
+}
