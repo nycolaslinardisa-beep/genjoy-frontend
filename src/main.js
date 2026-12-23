@@ -276,20 +276,35 @@ function initApp() {
   const musicIcon = document.getElementById('music-icon');
   const musicLabel = document.getElementById('music-label');
 
-  const reasons = [
-    'Você é uma pessoa incrível',
-    'Você é linda e cheirosa',
-    'Você é estudiosa',
+  const firstReasons = [
+    'Você é linda ❤️',
+    'Você é inteligente ❤️',
+    'Você é estudiosa ❤️',
   ];
-  let revealedCount = 0;
-  let envelopeOpened = false;
 
-  const reasonsList = document.getElementById('reasons-list');
-  const revealBtn = document.getElementById('reveal-btn');
-  const revealBtnText = document.getElementById('reveal-btn-text');
+  const extraReasons = [
+    'Você é cheirosa ❤️',
+    'Você é esperta ❤️',
+    'Você é educada ❤️',
+    'Você é uma pessoa incrível de se ter por perto ❤️',
+    'Você é incrível ❤️',
+    'Eu estou apaixonado por você ❤️',
+    'A cada dia que passa, meu amor por você só aumenta ❤️',
+    'Espero te ver logo, meu amor, estou morrendo de saudades ❤️',
+  ];
+
+  let phase = 'first'; // 'first' | 'twist' | 'extra' | 'finale'
+  let cardIndex = 0;
+  let envelopeOpened = false;
+  let isTransitioning = false;
+
+  const reasonsSection = document.getElementById('reasons-section');
+  const reasonsHeading = document.getElementById('reasons-heading');
+  const reasonStage = document.getElementById('reason-stage');
+  const twistSection = document.getElementById('twist-section');
+  const moreBtn = document.getElementById('more-btn');
   const finaleSection = document.getElementById('finale');
   const finaleLine1 = document.getElementById('finale-line-1');
-  const finaleLine2 = document.getElementById('finale-line-2');
 
   function updateMusicButton(playing) {
     musicToggleBtn.setAttribute('aria-pressed', String(!playing));
@@ -297,6 +312,78 @@ function initApp() {
     musicIcon.textContent = playing ? '🔊' : '🔇';
     musicLabel.textContent = playing ? 'Pausar' : 'Tocar';
   }
+
+  function renderCurrentCard() {
+    const list = phase === 'first' ? firstReasons : extraReasons;
+    const phrase = list[cardIndex];
+
+    const cardBtn = document.createElement('button');
+    cardBtn.type = 'button';
+    cardBtn.className = 'reason-card';
+
+    const badge = document.createElement('span');
+    badge.className = 'reason-badge';
+    badge.textContent =
+      phase === 'first'
+        ? `Carta ${cardIndex + 1} de ${firstReasons.length}`
+        : `Carta ${cardIndex + 1} de ${extraReasons.length}`;
+
+    const text = document.createElement('p');
+    text.className = 'reason-phrase';
+    text.textContent = phrase;
+
+    const tap = document.createElement('span');
+    tap.className = 'reason-tap';
+    tap.textContent = 'Toque para abrir a próxima 💌';
+
+    cardBtn.appendChild(badge);
+    cardBtn.appendChild(text);
+    cardBtn.appendChild(tap);
+
+    cardBtn.addEventListener('click', () => {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      cardBtn.classList.add('leaving');
+
+      window.setTimeout(() => {
+        isTransitioning = false;
+        advanceCard();
+      }, 220);
+    });
+
+    reasonStage.innerHTML = '';
+    reasonStage.appendChild(cardBtn);
+  }
+
+  function advanceCard() {
+    if (phase === 'first') {
+      if (cardIndex < firstReasons.length - 1) {
+        cardIndex += 1;
+        renderCurrentCard();
+      } else {
+        phase = 'twist';
+        reasonsSection.classList.add('hidden');
+        twistSection.classList.remove('hidden');
+      }
+      return;
+    }
+
+    if (phase === 'extra') {
+      if (cardIndex < extraReasons.length - 1) {
+        cardIndex += 1;
+        renderCurrentCard();
+      } else {
+        phase = 'finale';
+        reasonsSection.classList.add('hidden');
+        finaleSection.classList.remove('hidden');
+        window.setTimeout(() => {
+          finaleLine1.classList.add('visible');
+        }, 250);
+      }
+    }
+  }
+
+  renderCurrentCard();
 
   envelopeBtn.addEventListener('click', async () => {
     if (envelopeOpened) return;
@@ -325,40 +412,13 @@ function initApp() {
     updateMusicButton(playing);
   });
 
-  revealBtn.addEventListener('click', () => {
-    if (revealedCount >= reasons.length) return;
-
-    const index = revealedCount;
-    revealedCount += 1;
-
-    const item = document.createElement('div');
-    item.className = 'reason-item';
-
-    const badge = document.createElement('span');
-    badge.className = 'reason-num';
-    badge.textContent = String(index + 1);
-
-    const text = document.createElement('span');
-    text.textContent = reasons[index];
-
-    item.appendChild(badge);
-    item.appendChild(text);
-    reasonsList.appendChild(item);
-
-    if (revealedCount < reasons.length) {
-      revealBtnText.textContent = `Toque para revelar (${revealedCount + 1}/${reasons.length})`;
-    } else {
-      revealBtn.classList.add('hidden');
-      finaleSection.classList.remove('hidden');
-
-      window.setTimeout(() => {
-        finaleLine1.classList.add('visible');
-      }, 350);
-
-      window.setTimeout(() => {
-        finaleLine2.classList.add('visible');
-      }, 1350);
-    }
+  moreBtn.addEventListener('click', () => {
+    phase = 'extra';
+    cardIndex = 0;
+    twistSection.classList.add('hidden');
+    reasonsHeading.textContent = 'Mais motivos pelos quais gosto de você';
+    reasonsSection.classList.remove('hidden');
+    renderCurrentCard();
   });
 }
 

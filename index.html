@@ -73,22 +73,25 @@
             <span></span>
           </div>
 
-          <section class="reasons-section" aria-label="Motivos pelos quais gosto de você">
-            <h2 class="reasons-heading">3 motivos pelos quais gosto de você</h2>
+          <!-- Cartas de motivos (uma por vez) -->
+          <section id="reasons-section" class="reasons-section" aria-label="Motivos pelos quais gosto de você">
+            <h2 id="reasons-heading" class="reasons-heading">3 motivos pelos quais gosto de você</h2>
 
-            <div id="reasons-list" class="reasons-list"></div>
+            <div id="reason-stage" class="reason-stage"></div>
+          </section>
 
-            <button id="reveal-btn" class="reveal-btn" type="button">
-              <span id="reveal-btn-text">Toque para revelar (1/3)</span>
+          <!-- Interlúdio após a 3ª carta -->
+          <section id="twist-section" class="twist-section hidden" aria-label="Surpresa">
+            <p class="twist-text">Achou mesmo que seriam só 3? 😏</p>
+            <button id="more-btn" class="reveal-btn" type="button">
+              Tem mais 💌
             </button>
           </section>
 
+          <!-- Tela final -->
           <section id="finale" class="finale hidden" aria-label="Mensagem final">
             <div class="finale-box">
-              <p id="finale-line-1" class="finale-date">Nossa data: 23/11/2026</p>
-              <p id="finale-line-2" class="finale-msg">
-                Mas o pedido oficial ainda vai vir, fica tranquila ❤️
-              </p>
+              <p id="finale-line-1" class="finale-final-text">Nossa data: 23/11/2026 🔒🔑❤️</p>
             </div>
           </section>
         </article>
